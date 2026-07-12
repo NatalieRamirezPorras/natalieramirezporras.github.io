@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PERSONAL SITE — single self-contained file.
+  HOW TO EDIT:
+  - Anything wrapped in [square brackets] is a placeholder. Replace the text.
+  - To add a blog post: copy one <article class="post"> block and edit it.
+  - To add a project: copy one <a class="tile"> block inside the projects grid.
+  - Palette lives in :root below. Don't substitute the hex values.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Name] — economics, finance, and public policy</title>
+<meta name="description" content="[One-line description of who you are — this is what shows up in Google search results.]">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- TOKENS (locked palette) ---------- */
+  :root{
+    --ink:#1E1D1B;
+    --ivory:#F3EEE4;
+    --bordeaux:#6E1F35;
+    --gold:#B8912F;
+    --forest:#2F4A3D;
+
+    --ink-70:rgba(30,29,27,.70);
+    --ink-45:rgba(30,29,27,.45);
+    --ink-12:rgba(30,29,27,.12);
+    --ivory-70:rgba(243,238,228,.70);
+    --ivory-40:rgba(243,238,228,.40);
+    --ivory-14:rgba(243,238,228,.14);
+
+    --display:"Fraunces",Georgia,serif;
+    --body:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+
+    --gut:clamp(20px,5vw,64px);
+    --rule:1px solid var(--ink-12);
+  }
+
+  /* ---------- BASE ---------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ivory);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+  section{padding:clamp(72px,10vw,132px) 0;position:relative}
+
+  /* placeholder helper — delete the class once you've filled it in */
+  .ph{border-bottom:1px dotted var(--gold);}
+
+  /* ---------- TYPE SCALE ---------- */
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+  h2{font-size:clamp(30px,4.4vw,50px);margin-bottom:8px}
+  h3{font-size:20px;letter-spacing:-.01em}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-45);display:block;margin-bottom:14px;
+  }
+  .dark .eyebrow{color:var(--ivory-40)}
+  .lede{font-size:clamp(17px,1.6vw,19px);color:var(--ink-70);max-width:62ch}
+  .dark{background:var(--ink);color:var(--ivory)}
+  .dark .lede{color:var(--ivory-70)}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px var(--gut);
+    mix-blend-mode:difference;color:#fff;
+  }
+  .mark{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14px;letter-spacing:.01em}
+  nav a{position:relative;padding-bottom:2px}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;
+    transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%}
+  nav .quiet{opacity:.5;font-size:13px}
+  @media(max-width:700px){nav ul{gap:15px;font-size:12.5px}.mark{font-size:16px}}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:56px}
+  .hero h1{
+    font-size:clamp(38px,6.4vw,80px);font-weight:300;max-width:16ch;
+  }
+  .type-line{display:block;color:var(--gold);font-style:italic;min-height:1.1em}
+  .caret{display:inline-block;width:2px;height:.82em;background:var(--gold);vertical-align:-2px;margin-left:4px;animation:blink 1.05s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero .lede{margin-top:26px}
+
+  /* ---------- BENTO ---------- */
+  .bento{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px;
+  }
+  .tile{
+    border:1px solid var(--ivory-14);border-radius:3px;padding:20px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:132px;
+    transition:border-color .35s ease,background .35s ease,transform .35s ease;
+  }
+  .tile:hover{border-color:var(--gold);background:rgba(184,145,47,.06);transform:translateY(-2px)}
+  .tile .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-40)}
+  .tile .v{font-family:var(--display);font-size:19px;line-height:1.25;margin-top:16px}
+  .tile .v small{display:block;font-family:var(--body);font-size:13px;color:var(--ivory-70);margin-top:6px;line-height:1.45}
+  .t-wide{grid-column:span 2}
+  .t-accent{background:var(--bordeaux);border-color:var(--bordeaux)}
+  .t-accent:hover{background:var(--bordeaux);border-color:var(--gold)}
+  @media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}.t-wide{grid-column:span 2}}
+
+  .meta-row{
+    display:flex;justify-content:space-between;align-items:center;margin-top:30px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory-40);
+  }
+  .scroll-cue{display:flex;align-items:center;gap:9px}
+  .scroll-cue span{display:block;width:26px;height:1px;background:var(--ivory-40);animation:slide 1.9s ease-in-out infinite}
+  @keyframes slide{0%,100%{transform:translateX(0);opacity:.4}50%{transform:translateX(7px);opacity:1}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--ink);border-top:1px solid var(--ivory-14);
+    overflow:hidden;white-space:nowrap;padding:15px 0;
+  }
+  .marquee-track{display:inline-flex;gap:38px;animation:scroll 42s linear infinite;will-change:transform}
+  .marquee-track span{
+    font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-40);
+  }
+  .marquee-track span::after{content:"—";margin-left:38px;color:var(--gold);opacity:.6}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- WRITING ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 6px}
+  .search{
+    flex:1 1 250px;background:transparent;border:none;border-bottom:1px solid var(--ink-12);
+    padding:10px 2px;font-family:var(--body);font-size:16px;color:var(--ink);
+  }
+  .search::placeholder{color:var(--ink-45)}
+  .search:focus{outline:none;border-bottom-color:var(--gold)}
+  .pill{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 13px;border:1px solid var(--ink-12);border-radius:100px;background:transparent;
+    cursor:pointer;color:var(--ink-70);transition:all .25s ease;
+  }
+  .pill:hover{border-color:var(--ink)}
+  .pill[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+
+  .post{
+    display:grid;grid-template-columns:100px 1fr auto;gap:24px;align-items:baseline;
+    padding:24px 0;border-bottom:var(--rule);
+  }
+  .post:hover h3{color:var(--bordeaux)}
+  .post h3{transition:color .25s ease}
+  .post .date,.post .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-45)}
+  .post .tag{color:var(--forest)}
+  .post p{font-size:15px;color:var(--ink-70);margin-top:5px;max-width:60ch}
+  .empty{padding:34px 0;color:var(--ink-45);font-size:15px}
+  @media(max-width:700px){.post{grid-template-columns:1fr;gap:6px}}
+
+  /* ---------- PROJECTS ---------- */
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+  .card{
+    border:var(--rule);border-radius:3px;padding:24px;min-height:180px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .35s ease,border-color .35s ease,transform .35s ease;
+  }
+  .card:hover{border-color:var(--ink);transform:translateY(-3px)}
+  .card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-45)}
+  .card h3{margin-top:18px}
+  .card p{font-size:14.5px;color:var(--ink-70);margin-top:8px}
+  .flagship{grid-column:span 2;min-height:250px;background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+  .flagship .k{color:rgba(243,238,228,.5)}
+  .flagship p{color:var(--ivory-70)}
+  .flagship:hover{border-color:var(--gold)}
+  @media(max-width:820px){.pgrid{grid-template-columns:1fr}.flagship{grid-column:span 1}}
+
+  /* ---------- ABOUT ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(28px,6vw,80px);align-items:start}
+  .two-col p+p{margin-top:16px}
+  .portrait{
+    aspect-ratio:4/5;background:var(--ink-12);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-45);
+  }
+  @media(max-width:820px){.two-col{grid-template-columns:1fr}}
+
+  /* ---------- WHY (bordeaux) ---------- */
+  .why{background:var(--bordeaux);color:var(--ivory)}
+  .why .eyebrow{color:rgba(243,238,228,.5)}
+  .why blockquote{
+    font-family:var(--display);font-weight:300;font-size:clamp(26px,3.7vw,44px);line-height:1.22;
+    letter-spacing:-.02em;max-width:19ch;
+  }
+  .why .body{color:var(--ivory-70);max-width:56ch}
+  .why .body p+p{margin-top:16px}
+  .why .rule{width:46px;height:2px;background:var(--gold);margin:26px 0}
+
+  /* ---------- READING ---------- */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);margin-top:38px}
+  .three h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-45);font-weight:400;padding-bottom:12px;border-bottom:var(--rule)}
+  .three li{list-style:none;padding:14px 0;border-bottom:var(--rule);font-size:15px;line-height:1.45}
+  .three li em{display:block;font-style:normal;font-size:12px;color:var(--ink-45);margin-top:3px}
+  @media(max-width:820px){.three{grid-template-columns:1fr}}
+
+  /* ---------- CONTACT ---------- */
+  .contact h2{font-size:clamp(34px,5.6vw,66px);font-weight:300;max-width:14ch}
+  .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{
+    display:inline-block;padding:13px 24px;border:1px solid var(--ivory-40);border-radius:100px;
+    font-size:15px;transition:all .3s ease;
+  }
+  .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+  .btn-solid{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold)}
+
+  footer{
+    background:var(--ink);color:var(--ivory-40);border-top:1px solid var(--ivory-14);
+    padding:22px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a:hover{color:var(--gold)}
+
+  /* ---------- DOT NAV ---------- */
+  .dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:13px}
+  .dots button{
+    width:7px;height:7px;border-radius:50%;border:1px solid rgba(128,128,128,.6);
+    background:transparent;cursor:pointer;padding:0;transition:all .3s ease;
+  }
+  .dots button[aria-current="true"]{background:var(--gold);border-color:var(--gold);transform:scale(1.4)}
+  @media(max-width:1100px){.dots{display:none}}
+
+  /* ---------- CURSOR ---------- */
+  .cur,.ring,.glow{position:fixed;top:0;left:0;pointer-events:none;z-index:90;border-radius:50%}
+  .cur{width:6px;height:6px;background:#fff;mix-blend-mode:difference}
+  .ring{
+    width:46px;height:46px;border:1px solid rgba(255,255,255,.85);mix-blend-mode:difference;
+    display:grid;place-items:center;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
+    opacity:0;
+  }
+  .ring.on{opacity:1;width:74px;height:74px}
+  .ring b{
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+    mix-blend-mode:difference;font-weight:400;opacity:0;transition:opacity .25s ease;
+  }
+  .ring.on b{opacity:1}
+  .glow{
+    width:420px;height:420px;z-index:1;
+    background:radial-gradient(circle,rgba(184,145,47,.10),transparent 66%);
+    filter:blur(28px);
+  }
+  @media(hover:none),(pointer:coarse){.cur,.ring,.glow{display:none}}
+
+  /* ---------- REVEAL ---------- */
+  .rev{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rev.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rev{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+    .cur,.ring,.glow{display:none}
+  }
+</style>
+</head>
+<body>
+
+<a href="#writing" class="btn" style="position:absolute;left:-9999px">Skip to content</a>
+
+<header>
+  <a href="#top" class="mark">[Your Name]</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#resume" class="quiet">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============ 1. HOME ============ -->
+<section class="dark hero" id="top">
+  <div class="wrap">
+    <h1>
+      I work at the intersection of
+      <span class="type-line" id="tw" aria-live="off"></span>
+    </h1>
+    <p class="lede"><span class="ph">[One line: who you are and what you're doing right now. E.g. "Economics and finance student moving toward public policy — currently running communications for a Boston City Councilor."]</span></p>
+
+    <div class="bento">
+      <a class="tile t-accent t-wide" href="#writing">
+        <span class="k">Latest writing</span>
+        <span class="v"><span class="ph">[Title of your most recent piece]</span><small>[One-line summary — what it argues.]</small></span>
+      </a>
+      <div class="tile">
+        <span class="k">Currently reading</span>
+        <span class="v"><span class="ph">[Book]</span><small>[Author]</small></span>
+      </div>
+      <div class="tile">
+        <span class="k">Tracking</span>
+        <span class="v"><span class="ph">[Bill / ballot question]</span><small>[Why it matters.]</small></span>
+      </div>
+      <a class="tile t-wide" href="#projects">
+        <span class="k">Featured project</span>
+        <span class="v"><span class="ph">[Project name]</span><small>[What it is, in one line.]</small></span>
+      </a>
+      <a class="tile" href="#why">
+        <span class="k">My why</span>
+        <span class="v">First-generation.<small>Raised on a farm. Read the rest →</small></span>
+      </a>
+      <div class="tile">
+        <span class="k">Last event</span>
+        <span class="v"><span class="ph">[Event]</span><small>[Month, Year]</small></span>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <span>Last updated <span class="ph">[Month Year]</span></span>
+      <span class="scroll-cue">Scroll <span></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- ============ 3. WRITING ============ -->
+<section id="writing">
+  <div class="wrap rev">
+    <span class="eyebrow">01 — Writing</span>
+    <h2>Notes in public</h2>
+    <p class="lede">Short pieces on finance, policy, and what I'm learning in rooms I didn't grow up in.</p>
+
+    <div class="filters">
+      <input class="search" id="q" type="search" placeholder="Search writing…" aria-label="Search writing">
+      <button class="pill" data-tag="all" aria-pressed="true">All</button>
+      <button class="pill" data-tag="finance" aria-pressed="false">Finance</button>
+      <button class="pill" data-tag="policy" aria-pressed="false">Policy</button>
+      <button class="pill" data-tag="civic-tech" aria-pressed="false">Civic tech</button>
+      <button class="pill" data-tag="conference" aria-pressed="false">Conference notes</button>
+    </div>
+
+    <div id="posts">
+      <!-- COPY THIS BLOCK TO ADD A POST -->
+      <article class="post" data-tag="policy">
+        <span class="date">[Mon 2026]</span>
+        <div>
+          <h3><span class="ph">[Post title]</span></h3>
+          <p>[One or two sentences on what the piece argues.]</p>
+        </div>
+        <span class="tag">Policy</span>
+      </article>
+      <article class="post" data-tag="finance">
+        <span class="date">[Mon 2026]</span>
+        <div>
+          <h3><span class="ph">[Post title]</span></h3>
+          <p>[One or two sentences on what the piece argues.]</p>
+        </div>
+        <span class="tag">Finance</span>
+      </article>
+      <article class="post" data-tag="conference">
+        <span class="date">[Mon 2026]</span>
+        <div>
+          <h3><span class="ph">[Post title]</span></h3>
+          <p>[One or two sentences on what the piece argues.]</p>
+        </div>
+        <span class="tag">Conference notes</span>
+      </article>
+    </div>
+    <p class="empty" id="none" hidden>Nothing matches that yet.</p>
+  </div>
+</section>
+
+<!-- ============ 4. PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap rev">
+    <span class="eyebrow">02 — Projects</span>
+    <h2>What I've built</h2>
+
+    <div class="pgrid">
+      <a class="card flagship" href="#">
+        <span class="k">Research · Flagship</span>
+        <div>
+          <h3><span class="ph">[Research project name]</span></h3>
+          <p>[Two lines: the question you asked, and what you found. This is the one people should remember.]</p>
+        </div>
+      </a>
+      <a class="card" href="#">
+        <span class="k">Civic tech</span>
+        <div><h3><span class="ph">[Name]</span></h3><p>[What it does.]</p></div>
+      </a>
+      <a class="card" href="#">
+        <span class="k">Political work</span>
+        <div><h3><span class="ph">[Name]</span></h3><p>[What you did and what it produced.]</p></div>
+      </a>
+      <a class="card" href="#">
+        <span class="k">Community</span>
+        <div><h3><span class="ph">[Name]</span></h3><p>[What it is.]</p></div>
+      </a>
+      <a class="card" href="#">
+        <span class="k">Personal</span>
+        <div><h3><span class="ph">[Name]</span></h3><p>[What it is.]</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. ABOUT ============ -->
+<section id="about">
+  <div class="wrap rev">
+    <span class="eyebrow">03 — About</span>
+    <div class="two-col">
+      <div class="portrait">[Portrait — a conference or speaking photo, not a lifestyle shot]</div>
+      <div>
+        <h2>About</h2>
+        <p class="lede" style="margin-top:18px"><span class="ph">[Two or three paragraphs. Who you are, what you're trained in, where you're heading. Written the way you'd actually say it out loud — not resume language.]</span></p>
+        <p class="lede">[Second paragraph — current focus. What you're working on right now and why.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. WHY THIS INTERSECTION ============ -->
+<section class="why dark" id="why">
+  <div class="wrap rev">
+    <span class="eyebrow">04 — Why this intersection</span>
+    <div class="two-col" style="margin-top:22px">
+      <blockquote><span class="ph">[The pull-quote. One sentence that says why finance and policy belong in the same room.]</span></blockquote>
+      <div class="body">
+        <div class="rule"></div>
+        <p>[The honest version. First-generation. Grew up on a farm. Trained in economics and finance, moving toward public policy — because you've seen what happens when the people writing the rules have never lived under them.]</p>
+        <p>[Second paragraph — where that takes you next. Keep it forward-looking, not a hardship story.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. READING & RESEARCH ============ -->
+<section id="reading">
+  <div class="wrap rev">
+    <span class="eyebrow">05 — Reading &amp; research</span>
+    <h2>What's on my desk</h2>
+    <div class="three">
+      <div>
+        <h4>Currently reading</h4>
+        <ul>
+          <li><span class="ph">[Book title]</span><em>[Author]</em></li>
+          <li><span class="ph">[Book title]</span><em>[Author]</em></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reports &amp; papers</h4>
+        <ul>
+          <li><span class="ph">[Report title]</span><em>[Publisher, year]</em></li>
+          <li><span class="ph">[Report title]</span><em>[Publisher, year]</em></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Actively researching</h4>
+        <ul>
+          <li><span class="ph">[Question you're chasing]</span><em>[Why]</em></li>
+          <li><span class="ph">[Question you're chasing]</span><em>[Why]</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONTACT ============ -->
+<section class="dark contact" id="contact">
+  <div class="wrap rev">
+    <span class="eyebrow">06 — Contact</span>
+    <h2>Let's keep the conversation going.</h2>
+    <p class="lede" style="margin-top:20px">If we met somewhere — a panel, a reception, a hallway — I'd rather hear from you than not.</p>
+    <div class="links">
+      <a class="btn btn-solid" href="mailto:[you@email.com]">[you@email.com]</a>
+      <a class="btn" href="[your LinkedIn URL]">LinkedIn</a>
+      <a class="btn" href="#" id="resume">Download resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 [Your Name]</span>
+    <span>Built by hand. <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<!-- cursor + dot nav -->
+<div class="glow" id="glow"></div>
+<div class="ring" id="ring"><b id="ringtxt"></b></div>
+<div class="cur" id="cur"></div>
+<div class="dots" id="dots" aria-label="Section navigation"></div>
+
+<script>
+(function(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch  = matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  /* ---- 1. TYPEWRITER — edit these words ---- */
+  const WORDS = ["finance and public policy","markets and the public good","data and democracy","capital and community"];
+  const el = document.getElementById("tw");
+  if (reduce) {
+    el.textContent = WORDS[0];
+  } else {
+    let w=0,c=0,del=false;
+    const caret = document.createElement("i");
+    (function tick(){
+      const word = WORDS[w];
+      c += del ? -1 : 1;
+      el.textContent = word.slice(0,c);
+      el.appendChild(Object.assign(document.createElement("i"),{className:"caret"}));
+      let wait = del ? 34 : 62;
+      if(!del && c === word.length){ wait = 1900; del = true; }
+      else if(del && c === 0){ del = false; w = (w+1) % WORDS.length; wait = 320; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* ---- 2. MARQUEE — edit these keywords ---- */
+  const KEYS = ["public finance","municipal budgets","first-generation","civic technology","ballot questions","economic mobility","policy design","participatory budgeting"];
+  const mq = document.getElementById("mq");
+  const html = KEYS.map(k=>`<span>${k}</span>`).join("");
+  mq.innerHTML = html + html; // doubled for a seamless loop
+
+  /* ---- 3. WRITING: search + tag filter ---- */
+  const posts = [...document.querySelectorAll(".post")];
+  const pills = [...document.querySelectorAll(".pill")];
+  const q = document.getElementById("q");
+  const none = document.getElementById("none");
+  let tag = "all";
+
+  function apply(){
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    posts.forEach(p=>{
+      const okTag = tag === "all" || p.dataset.tag === tag;
+      const okTxt = !term || p.textContent.toLowerCase().includes(term);
+      const show = okTag && okTxt;
+      p.hidden = !show;
+      if(show) shown++;
+    });
+    none.hidden = shown > 0;
+  }
+  q.addEventListener("input", apply);
+  pills.forEach(b=>b.addEventListener("click",()=>{
+    tag = b.dataset.tag;
+    pills.forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    apply();
+  }));
+
+  /* ---- 4. SCROLL REVEALS ---- */
+  const revs = [...document.querySelectorAll(".rev")];
+  if(reduce){ revs.forEach(r=>r.classList.add("in")); }
+  else {
+    const io = new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    }),{threshold:.12});
+    revs.forEach(r=>io.observe(r));
+  }
+
+  /* ---- 5. DOT NAV ---- */
+  const secs = [...document.querySelectorAll("section")];
+  const dots = document.getElementById("dots");
+  secs.forEach((s,i)=>{
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Go to section " + (i+1));
+    b.addEventListener("click",()=>s.scrollIntoView({behavior: reduce ? "auto" : "smooth"}));
+    dots.appendChild(b);
+  });
+  const dotBtns = [...dots.children];
+  const spy = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){
+      const i = secs.indexOf(e.target);
+      dotBtns.forEach((d,j)=>d.setAttribute("aria-current", String(j===i)));
+    }
+  }),{threshold:.5});
+  secs.forEach(s=>spy.observe(s));
+
+  /* ---- 6. CURSOR + GLOW ---- */
+  if(!touch && !reduce){
+    const cur=document.getElementById("cur"), ring=document.getElementById("ring"),
+          txt=document.getElementById("ringtxt"), glow=document.getElementById("glow");
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,gx=mx,gy=my;
+
+    addEventListener("mousemove",e=>{
+      mx=e.clientX; my=e.clientY;
+      cur.style.transform=`translate(${mx-3}px,${my-3}px)`;
+    });
+
+    (function loop(){
+      rx += (mx-rx)*.16; ry += (my-ry)*.16;
+      gx += (mx-gx)*.055; gy += (my-gy)*.055;
+      ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      glow.style.transform=`translate(${gx}px,${gy}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+
+    // the ring only wakes up on things you can actually act on
+    const label = t =>
+      t.closest(".post") ? "read" :
+      t.closest(".card, .tile") ? "view" :
+      t.closest("a[href^='mailto'], .btn") ? "hi" :
+      t.closest("a, button") ? "go" : null;
+
+    addEventListener("mouseover", e=>{
+      const l = label(e.target);
+      if(l){ txt.textContent = l; ring.classList.add("on"); }
+      else { ring.classList.remove("on"); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
